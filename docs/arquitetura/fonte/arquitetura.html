@@ -78,7 +78,7 @@ figcaption { font-size: 8.8pt; color: #5B4636; }
       <ol>
         <li><b>Monorepo com três partes.</b> <code>backend/</code> (Laravel 13, API), <code>front-admin/</code> (Nuxt SPA da organização) e <code>front-public/</code> (Nuxt SSR do site da edição, resolvido pelo domínio).</li>
         <li><b>A edição é o tenant</b> (ADR 0007). Um banco só; escopo global por <code>edition_id</code> e a edição no contexto só durante a requisição ou o job.</li>
-        <li><b>15 módulos</b> (<code>internachi/modular</code>) que só conversam por contratos e eventos. 13 já têm lógica; Program, CheckIn e Engagement ainda são casca.</li>
+        <li><b>15 módulos</b> (<code>internachi/modular</code>) que só conversam por contratos e eventos. 14 já têm lógica; CheckIn e Engagement ainda são casca.</li>
         <li><b>A plataforma não toca no dinheiro</b> (ADR 0009). Cada edição usa a conta do próprio gateway (Asaas ou Mercado Pago); a receita é calculada dos pedidos, nunca guardada.</li>
         <li><b>Toda ação sensível vira trilha de auditoria</b> por evento, com segredo removido e dado pessoal mascarado.</li>
       </ol>
@@ -162,7 +162,7 @@ figcaption { font-size: 8.8pt; color: #5B4636; }
 <text x="455" y="196" font-size="9.5" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">Identity · Community · Branding · Cfp · Ticketing</text>
 <text x="455" y="210" font-size="9.5" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">Payments · Notifications · Audit · Sponsors</text>
 <text x="455" y="224" font-size="9.5" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">Suppliers · Finance · Tasks</text>
-<text x="455" y="238" font-size="9.5" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">casca: Program · CheckIn · Engagement</text>
+<text x="455" y="238" font-size="9.5" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">Program · casca: CheckIn · Engagement</text>
 <rect x="445" y="270" width="170" height="112" rx="9" fill="#F7E9E1" stroke="#6B2A14" stroke-width="1.6"/>
 <text x="455" y="289" font-size="12" font-weight="700" fill="#2B1408" text-anchor="start" font-family="inherit" xml:space="preserve">Horizon (fila)</text>
 <text x="455" y="306" font-size="10" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">e-mail, webhooks,</text>
@@ -501,11 +501,13 @@ figcaption { font-size: 8.8pt; color: #5B4636; }
 <text x="385" y="382" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">calculada, saldo, planilha</text>
 <rect x="660" y="338" width="58" height="16" rx="8" fill="#6B2A14"/>
 <text x="689.0" y="350" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="inherit" xml:space="preserve">14 rotas</text>
-<rect x="740" y="332" width="350" height="94" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="740" y="332" width="350" height="94" rx="9" fill="#F7E9E1" stroke="#6B2A14" stroke-width="1.6"/>
 <text x="750" y="351" font-size="12" font-weight="700" fill="#2B1408" text-anchor="start" font-family="inherit" xml:space="preserve">Program</text>
-<text x="750" y="368" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">salas, sessões e grade (B35–B37)</text>
-<rect x="1043" y="338" width="40" height="16" rx="8" fill="#94A3B8"/>
-<text x="1063.0" y="350" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="inherit" xml:space="preserve">casca</text>
+<text x="750" y="368" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">salas, sessões, grade com conflito, publicação</text>
+<text x="750" y="382" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">versionada (B35); API pública e agenda pessoal</text>
+<text x="750" y="396" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">(B36–B37) ainda faltam</text>
+<rect x="1031" y="338" width="52" height="16" rx="8" fill="#6B2A14"/>
+<text x="1057.0" y="350" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="inherit" xml:space="preserve">9 rotas</text>
 <rect x="10" y="436" width="350" height="94" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6 4"/>
 <text x="20" y="455" font-size="12" font-weight="700" fill="#2B1408" text-anchor="start" font-family="inherit" xml:space="preserve">CheckIn</text>
 <text x="20" y="472" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">leitura de QR, entrada, modo offline (B38–B39)</text>
@@ -590,7 +592,7 @@ figcaption { font-size: 8.8pt; color: #5B4636; }
 <text x="770" y="459" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">AuditTrail: histórico de um registro</text>
 <text x="770" y="473" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">EditionMailer::send(...): todo e-mail,</text>
 <text x="770" y="487" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">com o tema; ::preview mostra sem enviar</text></svg></div>
-  <ul class="notes"><li>Ponto de extensão é registrado com <code>$app-&gt;tag([...], Contrato::TAG)</code>: o Community não conhece os módulos, só a tag. Módulo novo aparece na Visão geral e na clonagem sem mexer no Community. O mesmo vale para <code>TaskLinkProvider</code> (Tasks): Suppliers e Sponsors registram o que uma tarefa pode apontar, e o Program vai registrar a sessão.</li></ul>
+  <ul class="notes"><li>Ponto de extensão é registrado com <code>$app-&gt;tag([...], Contrato::TAG)</code>: o Community não conhece os módulos, só a tag. Módulo novo aparece na Visão geral e na clonagem sem mexer no Community. O mesmo vale para <code>TaskLinkProvider</code> (Tasks): Suppliers e Sponsors registram o que uma tarefa pode apontar, e o Program registrará a sessão.</li></ul>
   <footer><span>PHPeste Platform · Arquitetura</span><span>28/11/2026 · M01 (base do app) · página 7</span></footer>
 </section>
 <section class="page">
@@ -857,9 +859,9 @@ figcaption { font-size: 8.8pt; color: #5B4636; }
 <text x="750" y="244" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">Nordeste · acessibilidade e alimentação só</text>
 <text x="750" y="258" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">com speakers.private · presença no evento</text>
 <rect x="10" y="335" width="1080" height="90" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="6 4"/>
-<text x="20" y="354" font-size="12" font-weight="700" fill="#2B1408" text-anchor="start" font-family="inherit" xml:space="preserve">Próximo passo: grade (Program, B35–B37)</text>
-<text x="20" y="371" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">Propostas confirmadas viram sessões em salas e horários, com validação de conflito; a programação sai pela API pública com cache, e quem vai ao evento</text>
-<text x="20" y="385" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">monta a agenda pessoal. É o que falta para o Marco 3.</text>
+<text x="20" y="354" font-size="12" font-weight="700" fill="#2B1408" text-anchor="start" font-family="inherit" xml:space="preserve">Próximo passo: programação pública (B36–B37)</text>
+<text x="20" y="371" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">A grade já existe e é publicada em versões. Falta a API pública com cache e a agenda pessoal de quem vai ao evento,</text>
+<text x="20" y="385" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">além do check-in, do push e do site da edição. É o que falta para o Marco 3.</text>
 <rect x="10" y="445" width="1080" height="85" rx="9" fill="#FDF1DD" stroke="#B8761E" stroke-width="1.6"/>
 <text x="20" y="464" font-size="12" font-weight="700" fill="#2B1408" text-anchor="start" font-family="inherit" xml:space="preserve">Telas prontas no painel</text>
 <text x="20" y="481" font-size="9.8" font-weight="400" fill="#5B4636" text-anchor="start" font-family="inherit" xml:space="preserve">Configurar CFP (A10) · Avaliar propostas com teclado (A11) · Palestrantes: lista, cobertura e detalhe (A12) · no site público: formulário de</text>
