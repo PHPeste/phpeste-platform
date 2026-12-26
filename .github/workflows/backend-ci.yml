@@ -11,28 +11,18 @@ on:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
 
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 defaults:
   run:
     working-directory: backend
 
 jobs:
-  pint:
-    name: Pint
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.4'
-          coverage: none
-      - uses: ramsey/composer-install@v3
-        with:
-          working-directory: backend
-      - run: vendor/bin/pint --test
-
-  larastan:
-    name: Larastan
+  # Pint, Larastan e audit dividem uma única instalação do Composer.
+  qualidade:
+    name: Qualidade
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -44,7 +34,14 @@ jobs:
       - uses: ramsey/composer-install@v3
         with:
           working-directory: backend
-      - run: vendor/bin/phpstan analyse --no-progress --memory-limit=512M
+      - name: Pint
+        run: vendor/bin/pint --test
+      - name: Larastan
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=512M
+      - name: Composer audit
+        if: ${{ !cancelled() }}
+        run: composer audit --abandoned=report
 
   pest:
     name: Pest
@@ -55,25 +52,10 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          coverage: pcov
+          coverage: none
       - uses: ramsey/composer-install@v3
         with:
           working-directory: backend
       - run: cp .env.example .env
       - run: php artisan key:generate
-      - run: vendor/bin/pest --coverage --min=0
-
-  composer-audit:
-    name: Composer audit
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.4'
-          coverage: none
-      - uses: ramsey/composer-install@v3
-        with:
-          working-directory: backend
-      - run: composer audit --abandoned=report
+      - run: vendor/bin/pest
