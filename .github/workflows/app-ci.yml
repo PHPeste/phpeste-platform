@@ -2,6 +2,7 @@ name: App CI
 
 # Roda só quando o push mexe no app. Build de loja fica em app-release.yml (só em tag).
 on:
+  workflow_dispatch:
   push:
     branches: ['**']
     tags-ignore: ['**']
@@ -21,22 +22,9 @@ defaults:
     working-directory: app
 
 jobs:
-  analyze:
-    name: Analyze
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - run: flutter analyze
-
-  test:
-    name: Tests
+  # Análise e testes dividem uma única instalação do Flutter.
+  testes:
+    name: Análise e testes
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -47,10 +35,14 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter test --exclude-tags golden
+      - run: flutter analyze
+      - if: ${{ !cancelled() }}
+        run: flutter test --exclude-tags golden
 
+  # macOS custa 10x o minuto do Linux: o golden só roda na main. Para rodar numa branch: Actions > App CI > Run workflow.
   golden:
     name: Golden
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 15
     steps:

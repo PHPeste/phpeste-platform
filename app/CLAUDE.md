@@ -92,6 +92,6 @@ Depois do `flutter run` em debug, o Marionette MCP (`MarionetteBinding` em `lib/
 
 ## CI e publicação
 
-- `.github/workflows/app-ci.yml`: roda análise, testes e golden em todo push que mexe em `app/**`. Não gera build.
+- `.github/workflows/app-ci.yml`: roda análise e testes em todo push que mexe em `app/**`. O golden (macOS, 10x mais caro) só roda na main ou manualmente (Run workflow). Não gera build.
 - `.github/workflows/app-release.yml`: só roda em tag `app-vX.Y.Z` (`git tag app-v1.2.3 && git push github app-v1.2.3`). Roda os testes, gera o AAB assinado para o Google Play (faixa interna) e o IPA para o TestFlight. A versão vem da tag e o build vem do número do run.
 - Secrets do repositório: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `PLAY_SERVICE_ACCOUNT_JSON`, `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROVISIONING_PROFILE_BASE64`, `IOS_TEAM_ID`, `APPSTORE_API_KEY_BASE64`, `APPSTORE_API_KEY_ID`, `APPSTORE_API_ISSUER_ID`.
