@@ -97,7 +97,7 @@ return new class extends Migration
             $table->timestamp('happened_at');
             $table->timestamps();
 
-            $table->index(['edition_id', 'edition_supplier_id', 'happened_at']);
+            $table->index(['edition_id', 'edition_supplier_id', 'happened_at'], 'supplier_activities_edition_supplier_happened_index');
         });
     }
 
