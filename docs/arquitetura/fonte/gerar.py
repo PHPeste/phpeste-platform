@@ -288,7 +288,7 @@ mods = [
     ("Sponsors", "cotas, funil, vagas, pagamentos, entregas, anexos por URL assinada", 28, "backend"),
     ("Suppliers", "cadastro da comunidade, orçamentos, contratação, anexos, reaproveitamento", 19, "backend"),
     ("Finance", "despesas, orçamento por categoria, receita calculada, saldo, planilha", 14, "backend"),
-    ("Program", "salas, sessões, grade com conflito, publicação versionada (B35); API pública e agenda pessoal (B36–B37) ainda faltam", 9, "backend"),
+    ("Program", "salas, sessões, grade com conflito, publicação versionada (B35), API pública com cache e ETag (B36); agenda pessoal (B37) ainda falta", 9, "backend"),
     ("CheckIn", "leitura de QR, entrada, modo offline (B38–B39)", 0, "todo"),
     ("Tasks", "quadro kanban com colunas configuráveis, movimento seguro em paralelo, prazo, lembrete, vínculo a fornecedor e patrocinador", 10, "backend"),
     ("Engagement", "feedback, certificados, sorteio (B42)", 0, "todo"),
@@ -450,7 +450,7 @@ for i, (title, lines) in enumerate(cfp):
 b.append(box(10, 180, 350, 130, "Status do CFP é derivado, nunca editado", ["CfpStatus vem da janela + status da edição.", "cfp:sync-status (1/min) e o listener de", "EditionStatusChanged disparam CfpOpened e", "CfpClosed uma vez cada."], "backend", size=9.8))
 b.append(box(375, 180, 350, 130, "Convite direto", ["organização convida pelo e-mail: cria a conta", "sem senha se precisar, proposta já aprovada", "(origin = invited), fora da avaliação mas", "ocupando vaga da trilha."], "backend", size=9.8))
 b.append(box(740, 180, 350, 130, "Depois do aceite", ["logística por palestrante (viagem, hospedagem)", "quadro de palestrantes com os 9 estados do", "Nordeste · acessibilidade e alimentação só", "com speakers.private · presença no evento"], "backend", size=9.8))
-b.append(box(10, 335, 1080, 90, "Próximo passo: programação pública (B36–B37)", ["A grade já existe e é publicada em versões. Falta a API pública com cache e a agenda pessoal de quem vai ao evento,", "além do check-in, do push e do site da edição. É o que falta para o Marco 3."], "todo", dashed=True, size=9.8))
+b.append(box(10, 335, 1080, 90, "Próximo passo: agenda pessoal (B37)", ["A grade já existe, é publicada em versões e tem API pública com cache. Falta a agenda pessoal de quem vai ao evento,", "além do check-in, do push e do site da edição. É o que falta para o Marco 3."], "todo", dashed=True, size=9.8))
 b.append(box(10, 445, 1080, 85, "Telas prontas no painel", ["Configurar CFP (A10) · Avaliar propostas com teclado (A11) · Palestrantes: lista, cobertura e detalhe (A12) · no site público: formulário de", "proposta e área do palestrante com entrar pelo GitHub (P03, P11)."], "client", size=9.8))
 pages.append(page(11, "Fluxo", "CFP: da proposta à grade",
     "A chamada de trabalhos é o coração do Marco 1. O estatuto do PHPeste pede pelo menos metade de palestrantes do Nordeste e um de cada estado; a decisão mostra isso antes de gravar.",

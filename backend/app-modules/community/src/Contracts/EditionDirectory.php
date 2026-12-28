@@ -29,4 +29,18 @@ interface EditionDirectory
      * @return array<string, array{id: string, name: string, starts_on: string|null}>
      */
     public function names(array $editionIds): array;
+
+    /**
+     * As outras edições já publicadas da mesma comunidade que começaram antes desta, da mais antiga para a mais recente.
+     *
+     * @return list<array{id: string, name: string, year: int}>
+     */
+    public function previousEditions(string $editionId): array;
+
+    /**
+     * Os ids das outras edições da mesma comunidade que começam depois desta.
+     *
+     * @return list<string>
+     */
+    public function laterEditions(string $editionId): array;
 }
