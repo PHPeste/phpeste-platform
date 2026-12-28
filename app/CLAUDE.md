@@ -76,7 +76,7 @@ flutter build apk --flavor prod --dart-define-from-file=env/prod.json
 flutter build ios --no-codesign --dart-define-from-file=env/prod.json
 ```
 
-Flutter fixado em 3.50.0 (`.fvmrc` e CI). O Android segue o que o `flutter create` dessa versão gera (Kotlin DSL, AGP 9.3.1, Kotlin 2.4.20, Gradle 9.5, Java 17); o Flutter 3.50 recusa Gradle abaixo de 9.3.1, então trocar a versão do Flutter pede gerar um projeto novo e comparar `android/`. O CI (`../.github/workflows/app-ci.yml`) roda análise, testes e os builds de Android (dev e prod) e iOS sem assinatura em todo PR que mexe em `app/`.
+Flutter fixado em 3.50.0 (`.fvmrc` e CI). O Android segue o que o `flutter create` dessa versão gera (Kotlin DSL, AGP 9.3.1, Kotlin 2.4.20, Gradle 9.5, Java 17); o Flutter 3.50 recusa Gradle abaixo de 9.3.1, então trocar a versão do Flutter pede gerar um projeto novo e comparar `android/`. O CI (`../.github/workflows/app-ci.yml`) roda análise e testes em todo push que mexe em `app/`; os builds de loja ficam em `app-release.yml` (ver "CI e publicação").
 
 Depois do `flutter run` em debug, o Marionette MCP (`MarionetteBinding` em `lib/main.dart`) deixa um agente conectado ao `ws://` impresso tocar, digitar, tirar print e ler logs, para conferir uma mudança de tela no app rodando.
 
@@ -89,3 +89,9 @@ Depois do `flutter run` em debug, o Marionette MCP (`MarionetteBinding` em `lib/
 - Alvo de toque de 44 px ou mais e estado nunca só por cor (design, prancheta 01).
 - Dependência nova é proposta no PR e aprovada antes de entrar.
 - Tela nova ou mudança de como o app fala com a API atualiza `../docs/arquitetura/` no mesmo PR.
+
+## CI e publicação
+
+- `.github/workflows/app-ci.yml`: roda análise e testes em todo push que mexe em `app/**`. O golden (macOS, 10x mais caro) só roda na main ou manualmente (Run workflow). Não gera build.
+- `.github/workflows/app-release.yml`: só roda em tag `app-vX.Y.Z` (`git tag app-v1.2.3 && git push github app-v1.2.3`). Roda os testes, gera o AAB assinado para o Google Play (faixa interna) e o IPA para o TestFlight. A versão vem da tag e o build vem do número do run.
+- Secrets do repositório: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `PLAY_SERVICE_ACCOUNT_JSON`, `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROVISIONING_PROFILE_BASE64`, `IOS_TEAM_ID`, `APPSTORE_API_KEY_BASE64`, `APPSTORE_API_KEY_ID`, `APPSTORE_API_ISSUER_ID`.
