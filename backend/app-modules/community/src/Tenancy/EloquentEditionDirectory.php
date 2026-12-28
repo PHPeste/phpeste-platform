@@ -57,6 +57,51 @@ class EloquentEditionDirectory implements EditionDirectory
         return $names;
     }
 
+    public function previousEditions(string $editionId): array
+    {
+        $edition = Edition::query()->find($editionId);
+
+        if (!$edition instanceof Edition || $edition->starts_on === null) {
+            return [];
+        }
+
+        $previous = [];
+
+        foreach (Edition::query()
+            ->where('community_id', $edition->community_id)
+            ->whereKeyNot($edition->id)
+            ->where('status', '!=', EditionStatus::Draft)
+            ->whereNotNull('starts_on')
+            ->where('starts_on', '<', $edition->starts_on)
+            ->oldest('starts_on')
+            ->get(['id', 'name', 'starts_on']) as $earlier) {
+            $previous[] = ['id' => $earlier->id, 'name' => $earlier->name, 'year' => (int) $earlier->starts_on?->format('Y')];
+        }
+
+        return $previous;
+    }
+
+    public function laterEditions(string $editionId): array
+    {
+        $edition = Edition::query()->find($editionId);
+
+        if (!$edition instanceof Edition || $edition->starts_on === null) {
+            return [];
+        }
+
+        $later = [];
+
+        foreach (Edition::query()
+            ->where('community_id', $edition->community_id)
+            ->whereKeyNot($edition->id)
+            ->where('starts_on', '>', $edition->starts_on)
+            ->get(['id']) as $next) {
+            $later[] = $next->id;
+        }
+
+        return $later;
+    }
+
     public function site(string $editionId): array
     {
         $edition = Edition::query()->find($editionId);
