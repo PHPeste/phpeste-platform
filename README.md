@@ -95,7 +95,7 @@ Cada módulo vive em `backend/app-modules/<nome>` com namespace `PHPeste\<Nome>`
 | Finance | Receitas, despesas, comprovantes e orçamento | Pronto |
 | Tasks | Kanban da organização com lembretes | Pronto |
 | Audit | Trilha de ações sensíveis | Pronto |
-| Program | Salas, sessões, grade e agenda pessoal | Só o esqueleto (Marco 3) |
+| Program | Salas, sessões, grade e agenda pessoal | Salas, sessões, grade com conflitos e publicação versionada; faltam API pública e agenda pessoal (Marco 3) |
 | CheckIn | Leitura de QR, credenciamento, modo offline | Só o esqueleto (Marco 3) |
 | Engagement | Feedback de sessão, sorteio e certificados | Só o esqueleto (Marco 4) |
 

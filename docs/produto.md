@@ -26,7 +26,7 @@ Uma instalação, um banco. Tudo que pertence a uma edição carrega `edition_id
 | Tasks | Kanban da organização por edição | Fase 2 | Pronto (antecipado para o Marco 2) |
 | Engagement | Feedback de sessão, sorteio, certificados, networking | Fase 3 | Marco 4 (só o esqueleto) |
 
-Os 15 módulos existem no backend (`internachi/modular`, namespace `PHPeste\<Nome>`). Program, CheckIn e Engagement ainda são só o esqueleto.
+Os 15 módulos existem no backend (`internachi/modular`, namespace `PHPeste\<Nome>`). Program tem a grade e a publicação (B35); CheckIn e Engagement ainda são só o esqueleto.
 
 ## Marcos
 
